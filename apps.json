@@ -1,0 +1,18 @@
+{
+ "version": 2,
+ "tabs": [
+  {
+   "id": "github",
+   "name": "GitHub"
+  }
+ ],
+ "apps": [
+  {
+   "id": "a0935180-4bb8-4c48-9a90-3daee5b279e1",
+   "title": "theHunter-maps",
+   "url": "https://miraemib.github.io/theHunterMap/",
+   "image": "",
+   "tabId": "github"
+  }
+ ]
+}
