@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#151718">
-<title>Moje aplikácie</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%232f3436' stroke='%23ff7417' stroke-width='2'/%3E%3Cg transform='translate(5.5 5.5) scale(.55)' fill='none' stroke='%23ff9b4a' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 4m0 1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z'/%3E%3Cpath d='M4 14m0 1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z'/%3E%3Cpath d='M14 14m0 1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z'/%3E%3Cpath d='M14 7l6 0'/%3E%3Cpath d='M17 4l0 6'/%3E%3C/g%3E%3C/svg%3E">
+<title>MiraeHUB</title>
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABhklEQVR4nMXWoUtDYRQF8PPfLJmWbCaTyWSSBWFBGBhkQd4YMgYOBhP5FEEmiIqgCA6DzzAH4hCm5Su+YLFYLPKBZeXIhTcwPu79wPBr9xxuPMgyjyzzLst8yDLPAkJ+jxmOEuE4SgJHCQsI+T3g/Yvz/oUKkpM8pmndTdM6FRwmk3GYTMZUkJzk8TPYCD+DDSoEPD2NaCB5fF+uUwvDh3saSB5fZ2vUwl16SwPJ47O/Si3cDK5pIHl8HKxQC5dXFzSQPN57y9TC6fkJDSSPt50laqF/fEQDycNvL1ILB4f7NJA8XrcWqIXdvR4NJI/nzXlqodPthE63QwXJSR6PtXJ4rJWpENBqt1yr3aKC5CSPYXXODatzVHBImg3hkmYjJM0GCwj5/SyLtFISLq2UQlopsYCQ3wN/i7TyB1T+/4EYg8TSEWWQWDqiDBJLR5RBYumIMkgsHVEGiaUjyiCxdEQZJJaOKIPE0hFlkFg6ogwSS0eUQWLpiDJILB1RBomlI8ogsXT8Ajir/HT4c8PpAAAAAElFTkSuQmCC">
 <style>
 :root{color-scheme:dark;--o:#ff7417;--text:#f4f5f5;--muted:#969d9f;--line:#3a3f41;--f1:#3a3f41;--f2:#222628;--edge:#050606;--panel:#1b1e20;--bg:#0b0c0c}
 body[data-theme=light]{color-scheme:light;--text:#212426;--muted:#687174;--line:#c3c8c9;--f1:#fff;--f2:#dfe3e3;--edge:#9aa1a3;--panel:#fff;--bg:#eceeed}
@@ -13,20 +13,34 @@ body[data-theme=light]{color-scheme:light;--text:#212426;--muted:#687174;--line:
 body{margin:0;min-height:100vh;color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);background-image:repeating-linear-gradient(135deg,#ffffff1a 0 1px,transparent 1px 3px),repeating-linear-gradient(45deg,#000c 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% -28%,#ff741720,transparent 55%);background-attachment:fixed}
 body[data-theme=light]{background-color:#e4e7e8;background-image:radial-gradient(#00000026 1.2px,transparent 1.6px),radial-gradient(#ffffffd0 1.2px,transparent 1.6px);background-size:8px 8px;background-position:0 0,1px 1px}
 button,input,select{font:inherit}button{cursor:pointer}
-/* 3D perleťové pilulky (štýl D) */
-.b3d{color:#fff;background:radial-gradient(120% 90% at 50% 0,#6a7173,#2f3436 50%,#1a1d1e);border:1px solid #5a6264;border-radius:8px;padding:10px 20px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 1px 1px #0008;box-shadow:inset 0 -3px 6px #0006,inset 0 2px 3px #ffffff40,0 5px 10px #000a;transition:transform .08s,box-shadow .08s,filter .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.b3d:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.b3d:active,.b3d.on{transform:translateY(3px);box-shadow:inset 0 -3px 6px #0004,inset 0 2px 3px #ffffff30,0 1px 2px #000a}
-.b3d.pri,.b3d.on{background:radial-gradient(120% 90% at 50% 0,#ffc48f,#ff7417 45%,#c94a06);border-color:#ffa766;color:#fff}
-.b3d.pri{box-shadow:inset 0 -3px 6px #0004,inset 0 2px 3px #fff9,0 5px 10px #000a}
-.b3d.pri:active{transform:translateY(3px);box-shadow:inset 0 -3px 6px #0004,inset 0 2px 3px #fff6,0 1px 2px #000a}
-.b3d.mini{padding:4px 10px;font-size:12px;letter-spacing:0;text-transform:none;box-shadow:inset 0 -2px 4px #0006,inset 0 1px 2px #ffffff40,0 3px 6px #000a}
-.b3d.mini:active{transform:translateY(2px);box-shadow:inset 0 -2px 4px #0004,0 1px 2px #000a}
+/* Brúsená meď */
+.b3d{
+  --face:linear-gradient(#3f4142,#282a2b 67%,#212324);
+  --rim:linear-gradient(145deg,#fff1ce,#ec9751 25%,#63331f 53%,#ffb573 79%,#87522e);
+  --depth:5px;
+  color:#fff;background:var(--face) padding-box,var(--rim) border-box;
+  border:2px solid transparent;border-radius:9px;padding:10px 20px;
+  font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:inset 0 1px 0 #ffffff28,0 2px 0 #67402f99,0 3px 4px #0003;
+  transition:transform .12s,filter .12s,box-shadow .12s;
+}
+.b3d.pri,.b3d.on{
+  --face:linear-gradient(165deg,#ffc083,#ef9349 45%,#da772e);
+  color:#28180f;
+}
+.b3d.mini{--depth:3px;padding:4px 10px;font-size:12px;letter-spacing:0;text-transform:none;border-radius:7px}
+@media(hover:hover){.b3d:hover{filter:brightness(1.13);transform:translateY(-1px)}}
+.b3d:active{transform:translateY(var(--depth));box-shadow:inset 0 1px 3px #0003,0 1px 2px #0006}
+.b3d:focus-visible{outline:2px solid #ffbc80;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.b3d{transition:none}}
 /* rozloženie */
 .side{position:fixed;inset:0 auto 0 0;width:280px;padding:26px 20px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:2}
 .brand{display:flex;align-items:center;gap:12px;padding-bottom:24px;border-bottom:1px solid var(--line)}
-.mark{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;background:radial-gradient(120% 90% at 50% 0,#6a7173,#2f3436 50%,#1a1d1e);border:2px solid #ff7417;box-shadow:inset 0 2px 3px #ffffff40,0 0 14px #ff741766,0 5px 10px #000a;color:#ff9b4a}.mark svg{width:25px}
-.name{font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--text)}.name b{color:var(--o);font-weight:800}
+.mark{width:46px;height:46px;flex:none;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:3px;padding:7px;border:2px solid transparent;border-radius:11px;background:linear-gradient(145deg,#393a38,#131415) padding-box,linear-gradient(135deg,#fff1ce,#d38647 35%,#663520 63%,#f4b77a) border-box;box-shadow:inset 0 1px 2px #ffffff38,0 3px 5px #0007}
+.mark i{border-radius:3px;background:linear-gradient(145deg,#deded8,#a3a4a0 55%,#7d807e);box-shadow:inset 0 1px 1px #fffa,inset 0 -1px 1px #0006,0 2px 2px #000a}
+.mark i:nth-child(2){background:linear-gradient(145deg,#ffcf97,#dd9359 50%,#aa5726)}
+.name{font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--text)}.name b{color:#d79056;font-weight:800}body[data-theme=light] .name b{color:#985022}
 .ctrls{display:flex;flex-direction:column;gap:14px;padding-top:24px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cap{margin-top:auto;font-size:11px;letter-spacing:.14em;color:var(--muted)}
 .search input,.field input,.field select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);outline:none}
@@ -35,6 +49,8 @@ main{margin-left:280px;padding:0 32px 48px}
 .top{height:66px;display:flex;align-items:center;justify-content:space-between}.kick{font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:700}
 .tabsbar{display:flex;align-items:center;gap:12px;padding:6px 4px 12px;overflow-x:auto;border-bottom:1px solid var(--line)}
 .tabs{display:flex;gap:12px;flex:1;min-width:0}.ti{display:flex;align-items:center;gap:6px;flex:none}.tt{display:flex;gap:5px}.tab{white-space:nowrap}
+.b3d.tab{height:28px;padding:0 6px;border-radius:4px;font-size:12px;--depth:2px}
+.tabs{gap:8px}
 .grid{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px;align-items:start}
 .tile{position:relative;aspect-ratio:3/2;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:linear-gradient(145deg,var(--f1),var(--f2));transition:transform .2s,border-color .2s,box-shadow .2s}
 .tile:hover{transform:translateY(-4px);border-color:var(--o);box-shadow:0 14px 34px #0008}.tile.drag{opacity:.4}
@@ -57,23 +73,31 @@ main{margin-left:280px;padding:0 32px 48px}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 @media(max-width:850px){.side{width:230px;padding:20px 14px}main{margin-left:230px;padding:0 20px 36px}}
 @media(max-width:620px){.side{position:relative;width:auto;border:0;border-bottom:1px solid var(--line);padding:14px}.brand{padding-bottom:12px;border:0}.ctrls{padding-top:6px;gap:12px}.cap{display:none}main{margin:0;padding:0 14px 32px}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}.acts>*{flex:1}}
+
+.b3d.compact{height:28px;padding:0 8px;font-size:11px;line-height:1.15;width:max-content;max-width:100%;flex-shrink:0}
+.ctrls .row2{display:flex;gap:8px}
+
+/* Jemný karbón v paneli a grafitová bodkovaná plocha */
+body[data-theme=dark]{background-color:#282b2d;background-image:radial-gradient(#17191bc7 1.2px,transparent 1.6px),radial-gradient(#44484a99 1.2px,transparent 1.6px);background-size:8px 8px;background-position:0 0,1px 1px}
+.side{--weave:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAADe0lEQVR4nO2c6W7cMAyE+Rpp9r7vezfJ+z+YixHAhes4QRnAKFnODyKCRMvDSF7b3yYj/eGo0hiMxn/EcDz5q2geV5/ztT8offPlqlptttVssaw2u30JtNGHMeQg9+W1VwLzjqezMsd0viiBNvowpnnR9ctoMi2diMls/kxG4AT1wIkQzf76MZhD58PcPyngV69fjsVc6NfzoI0+jCEHudH1CyZYb3dlwu3+UGJ3OFb74+kZh9O5Neo5OEaPx1yYE3NDFFYeIpfrTSlSC0AbfRjT3QZh+IlfAMaxW/QXhzb6MKa50fVLXSxEHc+X6nS5ljhfb9Xldv82kKP5OLZeGObWArADvioAY80CsFPQj92yWK1LoI0+jGludP2froBmQVpUWzR3ku6ith2kBeDkGEOg3VZAbzAsY9g1EI0cBNrowxhy2q6AaPpFd4zuluv9Ud0ebyXub+/V4/3j20CO5uPY+q7C3PUCsAtwchSGQBt9bQVgd0EsLlfNRxt9GNMCouvvfAGsgqwFR9ff+UeQ9ZK0XvLR9Xd+E7belKw3vej6O38MtT6WWR/7ouvv/EXM+mJiffGJrl+6fpW3vppbC4iuX7KxF2/6JRt78aZfsrEXb/rF+pgVnb140y/Z2Is3/c8FyMJevOmXbOzFm36xXjLR2Ys3/Z8W4H9nL970PxcgC3vxpl+ysRdv+s0LEJ29eNNvXoDo7MWb/h8tQGT24k2/+SYcnb14029+DI3OXrzpN7+IRWcv3vSbUUR09uJNvxnGRWcv3vSbcXR09uJNv/kLmejsxZt+81eS0dmLN/3mL+Wjsxdv+s1/lhKdvXjTL9nYizf9ko29eNMv2diLN/2Sjb140y/Z2Is3/ZKNvXjTb16A6OzFm37zR1B09uJNv/kmHJ29eNNvfgyNzl686Te/iEVnL970m1FEdPbiTX/n/6Tnjb1400+/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9Av6x/p/A2BPco055VwZAAAAAElFTkSuQmCC);--tint:#1e2123aa;background-color:#202325;background-image:linear-gradient(var(--tint),var(--tint)),var(--weave);background-size:auto,32px 32px}
+body[data-theme=light] .side{--weave:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAADe0lEQVR4nO2c6W7cMAyE+f4vk2bv+753kzySixHAhes4QRnAKFnODyKCRMvDSF7b3yYj/eGo0hiMxn/EcDz5q2geV5/ztT8offPlqlptttVssaw2u30JtNGHMeQg9+W1VwLzjqezMsd0viiBNvowpnnR9ctoMi2diMls/kxG4AT1wIkQzf76MZhD58PcPyngV69fjsVc6NfzoI0+jCEHudH1CyZYb3dlwu3+UGJ3OFb74+kZh9O5Neo5OEaPx1yYE3NDFFYeIpfrTSlSC0AbfRjT3QZh+IlfAMaxW/QXhzb6MKa50fVLXSxEHc+X6nS5ljhfb9Xldv82kKP5OLZeGObWArADvioAY80CsFPQj92yWK1LoI0+jGludP2froBmQVpUWzR3ku6ith2kBeDkGEOg3VZAbzAsY9g1EI0cBNrowxhy2q6AaPpFd4zuluv9Ud0ebyXub+/V4/3j20CO5uPY+q7C3PUCsAtwchSGQBt9bQVgd0EsLlfNRxt9GNMCouvvfAGsgqwFR9ff+UeQ9ZK0XvLR9Xd+E7belKw3vej6O38MtT6WWR/7ouvv/EXM+mJiffGJrl+6fpW3vppbC4iuX7KxF2/6JRt78aZfsrEXb/rF+pgVnb140y/Z2Is3/c8FyMJevOmXbOzFm36xXjLR2Ys3/Z8W4H9nL970PxcgC3vxpl+ysRdv+s0LEJ29eNNvXoDo7MWb/h8tQGT24k2/+SYcnb14029+DI3OXrzpN7+IRWcv3vSbUUR09uJNvxnGRWcv3vSbcXR09uJNv/kLmejsxZt+81eS0dmLN/3mL+Wjsxdv+s1/lhKdvXjTL9nYizf9ko29eNMv2diLN/2Sjb140y/Z2Is3/ZKNvXjTb16A6OzFm37zR1B09uJNv/kmHJ29eNNvfgyNzl686Te/iEVnL970m1FEdPbiTX/n/6Tnjb1400+/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9Av6x/p/Az+Wvj5ej+WaAAAAAElFTkSuQmCC);--tint:#f5f5f1bc;background-color:#eceeed}
 </style>
 </head>
 <body data-theme="dark">
 <aside class="side">
-  <div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4m0 1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/><path d="M4 14m0 1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/><path d="M14 14m0 1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/><path d="M14 7l6 0"/><path d="M17 4l0 6"/></svg></div><div class="name">Mirae<b>HUB</b></div></div>
+  <div class="brand"><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="name">Mirae<b>HUB</b></div></div>
   <div class="ctrls">
     <button class="b3d pri" id="addBtn" type="button">＋ Pridať odkaz</button>
     <label class="search"><input id="search" type="search" placeholder="Hľadať vo všetkých záložkách ( / )" aria-label="Hľadať aplikáciu"></label>
-    <button class="b3d" id="setBtn" type="button">GitHub nastavenia</button>
-    <div class="row2"><button class="b3d" id="exportBtn" type="button">Export</button><button class="b3d" id="importBtn" type="button">Import</button></div>
+    <button class="b3d compact" id="setBtn" type="button">GitHub nastavenia</button>
+    <div class="row2"><button class="b3d compact" id="exportBtn" type="button">Export</button><button class="b3d compact" id="importBtn" type="button">Import</button></div>
     <input type="file" id="importFile" accept=".json,application/json" hidden>
   </div>
   <div class="cap">OSOBNÝ ROZCESTNÍK</div>
 </aside>
 <main>
-  <header class="top"><div class="kick">MOJE APLIKÁCIE <span id="mode"></span></div><button class="b3d" id="themeBtn" type="button"></button></header>
-  <nav class="tabsbar" aria-label="Záložky"><div class="tabs" id="tabs"></div><button class="b3d" id="addTabBtn" type="button" hidden>＋ Záložka</button><button class="b3d" id="editBtn" type="button">⚙ Upraviť</button></nav>
+  <header class="top"><div class="kick"><span id="mode"></span></div><button class="b3d compact" id="themeBtn" type="button"></button></header>
+  <nav class="tabsbar" aria-label="Záložky"><div class="tabs" id="tabs"></div><button class="b3d" id="addTabBtn" type="button" hidden>＋ Záložka</button><button class="b3d compact" id="editBtn" type="button">⚙ Upraviť</button></nav>
   <section class="grid" id="grid" aria-label="Zoznam aplikácií"></section>
 </main>
 
@@ -166,7 +190,7 @@ function tile(a){
 function render(){
   rTabs();
   const m=query?apps.filter(a=>(a.title+' '+a.url).toLowerCase().includes(query)):apps.filter(a=>a.tabId===active),list=[...m.filter(a=>a.pin),...m.filter(a=>!a.pin)];
-  $('#mode').textContent=canEdit()?'':(readOk()?'· LEN NA ČÍTANIE':'');
+  $('#mode').textContent=canEdit()?'':(readOk()?'LEN NA ČÍTANIE':'');
   $('#grid').classList.toggle('edit',edit);
   $('#grid').innerHTML=list.length?list.map(tile).join(''):`<div class="empty"><b>${query?'Nič sa nenašlo':readOk()?'Zatiaľ tu nič nie je':'Pripojte GitHub'}</b>${query?'Skúste iný výraz.':readOk()?'Pridajte svoj prvý odkaz.':'Otvorte GitHub nastavenia a zadajte repozitár.'}</div>`}
 
