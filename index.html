@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="sk">
 <head>
 <meta charset="utf-8">
@@ -19,10 +19,10 @@ button,input,select{font:inherit}button{cursor:pointer}
   --rim:linear-gradient(145deg,#fff1ce,#ec9751 25%,#63331f 53%,#ffb573 79%,#87522e);
   --depth:5px;
   color:#fff;background:var(--face) padding-box,var(--rim) border-box;
-  border:2px solid transparent;border-radius:9px;padding:10px 20px;
+  border:1px solid transparent;border-radius:9px;padding:10px 20px;
   font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  box-shadow:inset 0 1px 0 #ffffff28,0 2px 0 #67402f99,0 3px 4px #0003;
+  box-shadow:inset 0 1px 0 #ffffff28,0 1px 0 #67402f99,0 3px 4px #0003;
   transition:transform .12s,filter .12s,box-shadow .12s;
 }
 .b3d.pri,.b3d.on{
@@ -30,17 +30,17 @@ button,input,select{font:inherit}button{cursor:pointer}
   color:#28180f;
 }
 .b3d.mini{--depth:3px;padding:4px 10px;font-size:12px;letter-spacing:0;text-transform:none;border-radius:7px}
-@media(hover:hover){.b3d:hover{filter:brightness(1.13);transform:translateY(-1px)}}
-.b3d:active{transform:translateY(var(--depth));box-shadow:inset 0 1px 3px #0003,0 1px 2px #0006}
+@media(hover:hover){.b3d:hover{filter:brightness(1.13)}}
+.b3d:active{transform:translateY(1px);box-shadow:inset 0 1px 3px #0003,0 1px 2px #0006}
 .b3d:focus-visible{outline:2px solid #ffbc80;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.b3d{transition:none}}
 /* rozloženie */
 .side{position:fixed;inset:0 auto 0 0;width:280px;padding:26px 20px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:2}
-.brand{display:flex;align-items:center;gap:12px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.brand{--logo-finish:linear-gradient(128deg,#a53208,#ff6610 35%,#ffd294 48%,#ff7925 55%,#c33708 87%);display:flex;align-items:center;gap:12px;padding-bottom:24px;border-bottom:1px solid var(--line)}
 .mark{width:46px;height:46px;flex:none;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:3px;padding:7px;border:2px solid transparent;border-radius:11px;background:linear-gradient(145deg,#393a38,#131415) padding-box,linear-gradient(135deg,#fff1ce,#d38647 35%,#663520 63%,#f4b77a) border-box;box-shadow:inset 0 1px 2px #ffffff38,0 3px 5px #0007}
 .mark i{border-radius:3px;background:linear-gradient(145deg,#deded8,#a3a4a0 55%,#7d807e);box-shadow:inset 0 1px 1px #fffa,inset 0 -1px 1px #0006,0 2px 2px #000a}
-.mark i:nth-child(2){background:linear-gradient(145deg,#ffcf97,#dd9359 50%,#aa5726)}
-.name{font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--text)}.name b{color:#d79056;font-weight:800}body[data-theme=light] .name b{color:#985022}
+.mark i:nth-child(2){background:var(--logo-finish);box-shadow:inset 1px 1px 1px #fff9,inset -1px -2px 1px #732900,0 2px 2px #000b}
+.name{font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--text)}.name b{font-weight:800;display:inline-block;background:var(--logo-finish);background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #903a10) drop-shadow(0 1px 1px #0009)}
 .ctrls{display:flex;flex-direction:column;gap:14px;padding-top:24px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cap{margin-top:auto;font-size:11px;letter-spacing:.14em;color:var(--muted)}
 .search input,.field input,.field select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);outline:none}
@@ -51,12 +51,12 @@ main{margin-left:280px;padding:0 32px 48px}
 .tabs{display:flex;gap:12px;flex:1;min-width:0}.ti{display:flex;align-items:center;gap:6px;flex:none}.tt{display:flex;gap:5px}.tab{white-space:nowrap}
 .b3d.tab{height:28px;padding:0 6px;border-radius:4px;font-size:12px;--depth:2px}
 .tabs{gap:8px}
-.grid{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px;align-items:start}
+.grid{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--tile-width,320px)),1fr));gap:20px;align-items:start}
 .tile{position:relative;aspect-ratio:3/2;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:linear-gradient(145deg,var(--f1),var(--f2));transition:transform .2s,border-color .2s,box-shadow .2s}
 .tile:hover{transform:translateY(-4px);border-color:var(--o);box-shadow:0 14px 34px #0008}.tile.drag{opacity:.4}
 .tile.pinned:before{content:"★";position:absolute;top:8px;left:11px;z-index:2;color:var(--o);text-shadow:0 1px 3px #000}
 .tl{position:absolute;inset:0;color:inherit;text-decoration:none}.tl:focus-visible{outline:2px solid var(--o);outline-offset:-3px}
-.pic,.fb{position:absolute;inset:0}.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.pic,.fb{position:absolute;inset:0}.pic img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .fb{display:grid;place-items:center}.fb span{font-size:60px;font-weight:800;color:var(--o);opacity:.25}.fb .fav{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:14px}
 .tb{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(0deg,#0a0b0bd9,transparent)}
 .ttl{color:var(--o);font-weight:750;font-size:17px;overflow-wrap:anywhere}.lbl{font-size:11px;color:#c9cfd1}
@@ -72,7 +72,7 @@ main{margin-left:280px;padding:0 32px 48px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;transition:.2s;background:var(--panel);border:1px solid var(--o);padding:10px 14px;border-radius:12px;z-index:8;pointer-events:none;display:flex;align-items:center;gap:12px;max-width:92vw;box-shadow:0 8px 30px #0008}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 @media(max-width:850px){.side{width:230px;padding:20px 14px}main{margin-left:230px;padding:0 20px 36px}}
-@media(max-width:620px){.side{position:relative;width:auto;border:0;border-bottom:1px solid var(--line);padding:14px}.brand{padding-bottom:12px;border:0}.ctrls{padding-top:6px;gap:12px}.cap{display:none}main{margin:0;padding:0 14px 32px}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}.acts>*{flex:1}}
+@media(max-width:620px){.side{position:relative;width:auto;border:0;border-bottom:1px solid var(--line);padding:14px}.brand{padding-bottom:12px;border:0}.ctrls{padding-top:6px;gap:12px}.cap{display:none}main{margin:0;padding:0 14px 32px}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--tile-mobile,240px)),1fr));gap:14px}.acts>*{flex:1}}
 
 .b3d.compact{height:28px;padding:0 8px;font-size:11px;line-height:1.15;width:max-content;max-width:100%;flex-shrink:0}
 .ctrls .row2{display:flex;gap:8px}
@@ -81,15 +81,26 @@ main{margin-left:280px;padding:0 32px 48px}
 body[data-theme=dark]{background-color:#282b2d;background-image:radial-gradient(#17191bc7 1.2px,transparent 1.6px),radial-gradient(#44484a99 1.2px,transparent 1.6px);background-size:8px 8px;background-position:0 0,1px 1px}
 .side{--weave:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAADe0lEQVR4nO2c6W7cMAyE+Rpp9r7vezfJ+z+YixHAhes4QRnAKFnODyKCRMvDSF7b3yYj/eGo0hiMxn/EcDz5q2geV5/ztT8offPlqlptttVssaw2u30JtNGHMeQg9+W1VwLzjqezMsd0viiBNvowpnnR9ctoMi2diMls/kxG4AT1wIkQzf76MZhD58PcPyngV69fjsVc6NfzoI0+jCEHudH1CyZYb3dlwu3+UGJ3OFb74+kZh9O5Neo5OEaPx1yYE3NDFFYeIpfrTSlSC0AbfRjT3QZh+IlfAMaxW/QXhzb6MKa50fVLXSxEHc+X6nS5ljhfb9Xldv82kKP5OLZeGObWArADvioAY80CsFPQj92yWK1LoI0+jGludP2froBmQVpUWzR3ku6ith2kBeDkGEOg3VZAbzAsY9g1EI0cBNrowxhy2q6AaPpFd4zuluv9Ud0ebyXub+/V4/3j20CO5uPY+q7C3PUCsAtwchSGQBt9bQVgd0EsLlfNRxt9GNMCouvvfAGsgqwFR9ff+UeQ9ZK0XvLR9Xd+E7belKw3vej6O38MtT6WWR/7ouvv/EXM+mJiffGJrl+6fpW3vppbC4iuX7KxF2/6JRt78aZfsrEXb/rF+pgVnb140y/Z2Is3/c8FyMJevOmXbOzFm36xXjLR2Ys3/Z8W4H9nL970PxcgC3vxpl+ysRdv+s0LEJ29eNNvXoDo7MWb/h8tQGT24k2/+SYcnb14029+DI3OXrzpN7+IRWcv3vSbUUR09uJNvxnGRWcv3vSbcXR09uJNv/kLmejsxZt+81eS0dmLN/3mL+Wjsxdv+s1/lhKdvXjTL9nYizf9ko29eNMv2diLN/2Sjb140y/Z2Is3/ZKNvXjTb16A6OzFm37zR1B09uJNv/kmHJ29eNNvfgyNzl686Te/iEVnL970m1FEdPbiTX/n/6Tnjb1400+/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9Av6x/p/A2BPco055VwZAAAAAElFTkSuQmCC);--tint:#1e2123aa;background-color:#202325;background-image:linear-gradient(var(--tint),var(--tint)),var(--weave);background-size:auto,32px 32px}
 body[data-theme=light] .side{--weave:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAADe0lEQVR4nO2c6W7cMAyE+f4vk2bv+753kzySixHAhes4QRnAKFnODyKCRMvDSF7b3yYj/eGo0hiMxn/EcDz5q2geV5/ztT8offPlqlptttVssaw2u30JtNGHMeQg9+W1VwLzjqezMsd0viiBNvowpnnR9ctoMi2diMls/kxG4AT1wIkQzf76MZhD58PcPyngV69fjsVc6NfzoI0+jCEHudH1CyZYb3dlwu3+UGJ3OFb74+kZh9O5Neo5OEaPx1yYE3NDFFYeIpfrTSlSC0AbfRjT3QZh+IlfAMaxW/QXhzb6MKa50fVLXSxEHc+X6nS5ljhfb9Xldv82kKP5OLZeGObWArADvioAY80CsFPQj92yWK1LoI0+jGludP2froBmQVpUWzR3ku6ith2kBeDkGEOg3VZAbzAsY9g1EI0cBNrowxhy2q6AaPpFd4zuluv9Ud0ebyXub+/V4/3j20CO5uPY+q7C3PUCsAtwchSGQBt9bQVgd0EsLlfNRxt9GNMCouvvfAGsgqwFR9ff+UeQ9ZK0XvLR9Xd+E7belKw3vej6O38MtT6WWR/7ouvv/EXM+mJiffGJrl+6fpW3vppbC4iuX7KxF2/6JRt78aZfsrEXb/rF+pgVnb140y/Z2Is3/c8FyMJevOmXbOzFm36xXjLR2Ys3/Z8W4H9nL970PxcgC3vxpl+ysRdv+s0LEJ29eNNvXoDo7MWb/h8tQGT24k2/+SYcnb14029+DI3OXrzpN7+IRWcv3vSbUUR09uJNvxnGRWcv3vSbcXR09uJNv/kLmejsxZt+81eS0dmLN/3mL+Wjsxdv+s1/lhKdvXjTL9nYizf9ko29eNMv2diLN/2Sjb140y/Z2Is3/ZKNvXjTb16A6OzFm37zR1B09uJNv/kmHJ29eNNvfgyNzl686Te/iEVnL970m1FEdPbiTX/n/6Tnjb1400+/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9AuiX1BudkS/IPoF5WZH9Av6x/p/Az+Wvj5ej+WaAAAAAElFTkSuQmCC);--tint:#f5f5f1bc;background-color:#eceeed}
+body[data-tile-size="small"]{--tile-width:220px;--tile-mobile:160px}
+body[data-tile-size="large"]{--tile-width:420px;--tile-mobile:320px}
+.tb{padding:42px 16px 13px;background:linear-gradient(to bottom,transparent,#080a0caa 49%,#080a0cec)}
+.ttl,.subtitle{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 3px #0008}
+.ttl{color:#fff;-webkit-line-clamp:2;line-height:1.15}
+.subtitle{margin-top:4px;color:#dedbd8;font-size:13px;line-height:1.25;-webkit-line-clamp:1}
+
+#addBtn{display:flex;align-items:stretch;gap:0;padding:0;overflow:hidden;color:white;background:linear-gradient(#45484a,#27292b) padding-box,var(--rim) border-box;border:1px solid transparent;text-shadow:none}
+#addBtn .add-plus{display:grid;place-items:center;width:36px;font-size:21px;color:#211307;background:linear-gradient(#ffab45,#e77615)}
+#addBtn .add-label{position:relative;flex:1;padding:9px 10px;text-align:center}
+#addBtn:is(:hover,:focus-visible) .add-plus{background:linear-gradient(#ffbb63,#ff8e27)}
 </style>
 </head>
 <body data-theme="dark">
 <aside class="side">
   <div class="brand"><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="name">Mirae<b>HUB</b></div></div>
   <div class="ctrls">
-    <button class="b3d pri" id="addBtn" type="button">＋ Pridať odkaz</button>
+    <button class="b3d pri" id="addBtn" type="button"><span class="add-plus" aria-hidden="true">+</span><span class="add-label">Pridať odkaz</span></button>
     <label class="search"><input id="search" type="search" placeholder="Hľadať vo všetkých záložkách ( / )" aria-label="Hľadať aplikáciu"></label>
-    <button class="b3d compact" id="setBtn" type="button">GitHub nastavenia</button>
+    <button class="b3d compact" id="setBtn" type="button">Nastavenia</button>
     <div class="row2"><button class="b3d compact" id="exportBtn" type="button">Export</button><button class="b3d compact" id="importBtn" type="button">Import</button></div>
     <input type="file" id="importFile" accept=".json,application/json" hidden>
   </div>
@@ -102,8 +113,10 @@ body[data-theme=light] .side{--weave:url(data:image/png;base64,iVBORw0KGgoAAAANS
 </main>
 
 <div class="mb" id="setM" role="dialog" aria-modal="true"><form class="modal" id="setForm">
-  <div class="mh"><h2>GitHub úložisko</h2><button type="button" class="x" data-x aria-label="Zavrieť">×</button></div>
+  <div class="mh"><h2>Nastavenia</h2><button type="button" class="x" data-x aria-label="Zavrieť">×</button></div>
   <p class="hint">Čítanie funguje bez tokenu, ak je repozitár verejný. Token (Contents: Read and write) je potrebný len na úpravy. Použite <b>fine-grained token iba pre tento jeden repozitár</b>; uloží sa len v tomto prehliadači.</p>
+  <div class="field"><label for="tileSize">Veľkosť dlaždíc</label><select id="tileSize"><option value="small">Malé</option><option value="medium">Stredné</option><option value="large">Veľké</option></select><p class="hint">Veľkosť sa uloží hneď v tomto prehliadači.</p></div>
+  <h3>GitHub úložisko</h3>
   <div class="field"><label for="ghOwner">Vlastník repozitára</label><input id="ghOwner" required></div>
   <div class="field"><label for="ghRepo">Názov repozitára</label><input id="ghRepo" required></div>
   <div class="field"><label for="ghBranch">Vetva</label><input id="ghBranch" value="main" required></div>
@@ -123,6 +136,7 @@ body[data-theme=light] .side{--weave:url(data:image/png;base64,iVBORw0KGgoAAAANS
   <input type="hidden" id="editId">
   <div class="field"><label for="tileTab">Záložka</label><select id="tileTab" required></select></div>
   <div class="field"><label for="title">Názov aplikácie</label><input id="title" required maxlength="60"></div>
+  <div class="field"><label for="subtitle">Krátky popis (voliteľný)</label><input id="subtitle" maxlength="100" placeholder="Napr. Mapy a evidencia úlovkov"></div>
   <div class="field"><label for="url">Adresa aplikácie</label><input id="url" required placeholder="https://…"></div>
   <div class="field"><label for="image">Obrázok dlaždice (voliteľný)</label><input id="image" type="file" accept="image/*"><p class="hint">Obrázok sa automaticky zmenší (max. 600×400, WebP). Bez obrázka sa použije ikona stránky.</p></div>
   <div class="acts"><button type="button" class="b3d" data-x>Zrušiť</button><button type="submit" class="b3d pri">Uložiť</button></div>
@@ -186,21 +200,21 @@ function tile(a){
   const h=host(a.url),L=esc((a.title.trim()[0]||'A').toUpperCase());
   const pic=a.image?`<div class="pic"><img src="${a.image}" alt="" loading="lazy"></div>`:`<div class="fb"><span>${L}</span>${h?`<img class="fav" alt="" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=128">`:''}</div>`;
   const lbl=query?`<div class="lbl">${esc(tabs.find(t=>t.id===a.tabId)?.name||'')}</div>`:'';
-  return `<article class="tile${a.pin?' pinned':''}" draggable="true" data-id="${esc(a.id)}"><a class="tl" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" aria-label="Otvoriť ${esc(a.title)}">${pic}<div class="tb"><div class="ttl">${esc(a.title)}</div>${lbl}</div></a><div class="tools">${edit?'<button class="b3d mini" type="button" data-a="l" title="Posunúť dozadu">◀</button><button class="b3d mini" type="button" data-a="r" title="Posunúť dopredu">▶</button>':''}<button class="b3d mini" type="button" data-a="pin" title="Pripnúť">${a.pin?'★':'☆'}</button><button class="b3d mini" type="button" data-a="edit" title="Upraviť">✎</button><button class="b3d mini" type="button" data-a="del" title="Odstrániť">🗑</button></div></article>`}
+  return `<article class="tile${a.pin?' pinned':''}" draggable="true" data-id="${esc(a.id)}"><a class="tl" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" aria-label="Otvoriť ${esc(a.title)}">${pic}<div class="tb"><div class="ttl">${esc(a.title)}</div>${a.description?`<div class="subtitle">${esc(String(a.description))}</div>`:""}${lbl}</div></a><div class="tools">${edit?'<button class="b3d mini" type="button" data-a="l" title="Posunúť dozadu">◀</button><button class="b3d mini" type="button" data-a="r" title="Posunúť dopredu">▶</button>':''}<button class="b3d mini" type="button" data-a="pin" title="Pripnúť">${a.pin?'★':'☆'}</button><button class="b3d mini" type="button" data-a="edit" title="Upraviť">✎</button><button class="b3d mini" type="button" data-a="del" title="Odstrániť">🗑</button></div></article>`}
 function render(){
   rTabs();
   const m=query?apps.filter(a=>(a.title+' '+a.url).toLowerCase().includes(query)):apps.filter(a=>a.tabId===active),list=[...m.filter(a=>a.pin),...m.filter(a=>!a.pin)];
   $('#mode').textContent=canEdit()?'':(readOk()?'LEN NA ČÍTANIE':'');
   $('#grid').classList.toggle('edit',edit);
-  $('#grid').innerHTML=list.length?list.map(tile).join(''):`<div class="empty"><b>${query?'Nič sa nenašlo':readOk()?'Zatiaľ tu nič nie je':'Pripojte GitHub'}</b>${query?'Skúste iný výraz.':readOk()?'Pridajte svoj prvý odkaz.':'Otvorte GitHub nastavenia a zadajte repozitár.'}</div>`}
+  $('#grid').innerHTML=list.length?list.map(tile).join(''):`<div class="empty"><b>${query?'Nič sa nenašlo':'Zatiaľ tu nič nie je'}</b>${query?'Skúste iný výraz.':'Pridajte svoj prvý odkaz.'}</div>`}
 
 /* Dlaždice: akcie, presúvanie (šípky aj ťahanie), vrátenie zmazania */
 function move(id,d){const t=apps.find(x=>x.id===id).tabId,same=apps.filter(a=>a.tabId===t),k=same.findIndex(a=>a.id===id),o=same[k+d];if(!o)return;const i=apps.findIndex(a=>a.id===id),j=apps.indexOf(o);[apps[i],apps[j]]=[apps[j],apps[i]];render();persist(true)}
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.tile').dataset.id,i=apps.findIndex(a=>a.id===id),a=apps[i];if(!a)return;
   switch(b.dataset.a){
     case 'pin':a.pin=!a.pin;render();persist(true);break;
-    case 'edit':canEdit()?openApp(a):openM($('#setM'));break;
-    case 'del':if(!canEdit()){openM($('#setM'));break}apps.splice(i,1);render();persist(true);notify(`Odstránené: ${a.title}`,'Vrátiť',()=>{apps.splice(Math.min(i,apps.length),0,a);render();persist(true)});break;
+    case 'edit':(!readOk()||canEdit())?openApp(a):openM($('#setM'));break;
+    case 'del':if(readOk()&&!canEdit()){openM($('#setM'));break}apps.splice(i,1);render();persist(true);notify(`Odstránené: ${a.title}`,'Vrátiť',()=>{apps.splice(Math.min(i,apps.length),0,a);render();persist(true)});break;
     case 'l':move(id,-1);break;case 'r':move(id,1);break}});
 $('#grid').addEventListener('error',e=>{if(e.target.classList?.contains('fav'))e.target.remove()},true);
 $('#grid').addEventListener('dragstart',e=>{const c=e.target.closest('.tile');if(!c)return;dragId=c.dataset.id;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragId);c.classList.add('drag')});
@@ -224,13 +238,15 @@ $('#tabForm').onsubmit=e=>{e.preventDefault();const name=$('#tabName').value.tri
 $('#editBtn').onclick=()=>{edit=!edit;render()};
 
 /* Pridať / upraviť aplikáciu */
-function openApp(a){$('#appForm').reset();rTabs();$('#editId').value=a?.id||'';$('#tileTab').value=a?.tabId||active;$('#title').value=a?.title||'';$('#url').value=a?.url||'';$('#appTitle').textContent=a?'Upraviť aplikáciu':'Pridať aplikáciu';openM($('#appM'))}
-$('#addBtn').onclick=()=>canEdit()?openApp():openM($('#setM'));
-$('#appForm').onsubmit=async e=>{e.preventDefault();let url;
+function openApp(a){$('#appForm').reset();rTabs();$('#editId').value=a?.id||'';$('#tileTab').value=a?.tabId||active;$('#title').value=a?.title||'';$('#subtitle').value=a?.description||'';$('#url').value=a?.url||'';$('#appTitle').textContent=a?'Upraviť aplikáciu':'Pridať aplikáciu';openM($('#appM'))}
+$('#addBtn').onclick=()=>openApp();
+$('#appForm').onsubmit=async e=>{e.preventDefault();
+  if(readOk()&&!canEdit())return notify('Repozitár je len na čítanie. Na uloženie odkazu do GitHubu doplňte token v Nastaveniach.');
+  let url;
   try{const u=new URL($('#url').value.trim());if(!/^https?:$/.test(u.protocol))throw 0;url=u.href}catch{return notify('Zadajte platnú adresu začínajúcu http:// alebo https://')}
   const id=$('#editId').value,old=apps.find(a=>a.id===id);let image=old?.image||'';const f=$('#image').files[0];
   if(f){try{image=await shrink(f)}catch{return notify('Obrázok sa nepodarilo spracovať.')}}
-  const rec={...old,id:id||uid(),title:$('#title').value.trim(),url,image,tabId:$('#tileTab').value};
+  const rec={...old,id:id||uid(),title:$('#title').value.trim(),description:$('#subtitle').value.trim(),url,image,tabId:$('#tileTab').value};
   delete rec.store;delete rec.source;delete rec.localFileName;
   if(old)apps[apps.indexOf(old)]=rec;else apps.unshift(rec);
   active=rec.tabId;query='';$('#search').value='';closeM($('#appM'));render();persist()};
@@ -238,6 +254,16 @@ $('#appForm').onsubmit=async e=>{e.preventDefault();let url;
 /* GitHub nastavenia */
 function openSettings(){$('#ghOwner').value=gh.owner||'';$('#ghRepo').value=gh.repo||'';$('#ghBranch').value=gh.branch||'main';$('#ghPath').value=gh.path||'apps.json';$('#ghToken').value=gh.token||'';openM($('#setM'))}
 const formCfg=()=>({owner:$('#ghOwner').value.trim(),repo:$('#ghRepo').value.trim(),branch:$('#ghBranch').value.trim()||'main',path:$('#ghPath').value.trim().replace(/^\/+/,''),token:$('#ghToken').value.trim()});
+function showTileSize(size){
+  const value=['small','medium','large'].includes(size)?size:'medium';
+  document.body.dataset.tileSize=value;
+  $('#tileSize').value=value;
+}
+showTileSize(J('miraeHub.tileSize','medium'));
+$('#tileSize').onchange=e=>{
+  showTileSize(e.target.value);
+  if(!S('miraeHub.tileSize',e.target.value))notify('Veľkosť platí do zatvorenia stránky.');
+};
 $('#setBtn').onclick=openSettings;
 $('#setForm').onsubmit=e=>{e.preventDefault();const c=formCfg();if(!c.path||c.path.split('/').includes('..'))return notify('Neplatná cesta k JSON súboru.');gh=c;if(!S('miraeHub.gh',gh))return notify('Prehliadač nedokázal uložiť nastavenia.');closeM($('#setM'));load()};
 $('#testBtn').onclick=async()=>{const o=gh;gh=formCfg();try{if(!readOk())throw Error('vyplňte údaje repozitára');const r=gh.token?await fetch(api()+'?ref='+encodeURIComponent(gh.branch),{headers:hd()}):await fetch(raw());notify(r.ok||r.status===404?'Spojenie funguje.':'GitHub: HTTP '+r.status)}catch(e){notify('Spojenie zlyhalo: '+e.message)}gh=o};
